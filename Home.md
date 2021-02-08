@@ -7,6 +7,7 @@ smile_attr_var |Function-style macro to return a variable attribute of a dataset
 smile_attrc |Function-style macro to return a character attribute of a dataset. The following attributes are available: CHARSET, COMPRESS, DATAREP, ENCODING, ENCRYPT, ENGINE, LABEL, LIB, MEM, MODE, MTYPE, SORTEDBY, SORTLVL, SORTSEQ, TYPE
 smile_attrn |Function-style macro to return a numeric attribute of a dataset. The following attributes are available: ALTERPW, ANOBS, ANY, ARAND, ARWU, AUDIT, AUDIT_DATA, AUDIT_BEFORE, AUDIT_ERROR, CRDTE, ICONST, INDEX, ISINDEX, ISSUBSET, LRECL, LRID, MAXGEN, MAXRC, MODTE, NDEL, NEXTGEN, NLOBS, NLOBSF, NOBS, NVARS, PW, RADIX, READPW, REUSE, TAPE, WHSTMT, WRITEPW
 smile_ods_document_flat_label |Flat navigation and optionally re-label navigation for ODS DOCUMENT. The navigation bookmark level is reduced to one level only. Optionally a label can be applied to all content items or the navigation label can be removed completely.
+smile_pdf_merge |Merge multiple PDF files and create one bookmark entry per PDF file with PROC GROOVY and open-source Tool PDFBox
 smile_url_check |Check existence of URL and store result in return code, information can optionally be printed to the log
 smile_url_download |Downloads a file from an URL and store it locally on OUTFILE. Additionally return code can be stored and information can optionally be printed to the log.
 
@@ -106,6 +107,34 @@ BOOKMARKLABEL |Indicator whether to use Bookmark Labels if none is specified (YE
 <br/>
 
 
+## smile_pdf_merge
+
+Key | Description
+---|---
+Name |smile_pdf_merge
+Purpose |Merge multiple PDF files and create one bookmark entry per PDF file with PROC GROOVY and open-source Tool PDFBox
+Comment |Make sure to download PDFBOX, e.g. from here https://pdfbox.apache.org/download.html - the full "app" version
+Issues |"unable to resolve class" messages mean the PDFBOX is not provided correctly. "ERROR: PROCEDURE GROOVY cannot be used when SAS is in the lockdown state." means that your SAS environment does not support PROC GROOVY, for this the macro cannot run the groovy code. "WARNUNG: Removed /IDTree from /Names dictionary, doesn't belong there" - this message is coming from PDFBox.
+SAS Version |SAS 9.4
+Author |Katja Glass
+Date |2021-01-29
+Example Program |../programs/test_smile_pdf_merge.sas
+Reference |A paper explaining how to use PDFBOX with PROC GROOVY also for TOC is available in the following paper (https://www.lexjansen.com/phuse/2019/ct/CT05.pdf)
+********************************************
+
+The following parameters are used:
+
+Parameter | Description
+---|---
+DATA	 |Input dataset containing INFILE and BOOKMARK variable, INFILE containing single pdf files (one file per observation), BOOKMARK contaiing the corresponding bookmark label for this file
+OUTFILE |Output PDF file (not in quotes)
+PDFBOX_JAR_PATH |Path and jar file name for PDFBOX open source tool, e.g. &path/pdfbox-app-2.0.22.jar
+SOURCEFILE |Optional sas program file where PROC GROOVY code is stored, default is TEMP (only temporary)
+RUN_GROOVY |NO/YES indicator whether to run the final GROOVY code (default YES)
+
+<br/>
+
+
 ## smile_url_check
 
 Key | Description
@@ -151,4 +180,3 @@ URL |http(s) URL which should be checked in quotes
 OUTFILE |output file provided in quotes
 RETURN |return code variable (scope should be global)
 INFO |NO/YES indicator to print information to the log
-
