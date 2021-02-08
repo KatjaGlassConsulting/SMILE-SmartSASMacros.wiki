@@ -3,5 +3,6 @@
 * [smile_attrc](https://github.com/KatjaGlassConsulting/SMILE-SmartSASMacros/wiki#smile_attrc)
 * [smile_attrn](https://github.com/KatjaGlassConsulting/SMILE-SmartSASMacros/wiki#smile_attrn)
 * [smile_ods_document_flat_label](https://github.com/KatjaGlassConsulting/SMILE-SmartSASMacros/wiki#smile_ods_document_flat_label)
+* [smile_pdf_merge](https://github.com/KatjaGlassConsulting/SMILE-SmartSASMacros/wiki#smile_pdf_merge)
 * [smile_url_check](https://github.com/KatjaGlassConsulting/SMILE-SmartSASMacros/wiki#smile_url_check)
 * [smile_url_download](https://github.com/KatjaGlassConsulting/SMILE-SmartSASMacros/wiki#smile_url_download)
