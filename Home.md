@@ -8,6 +8,7 @@ smile_attrc |Function-style macro to return a character attribute of a dataset. 
 smile_attrn |Function-style macro to return a numeric attribute of a dataset. The following attributes are available: ALTERPW, ANOBS, ANY, ARAND, ARWU, AUDIT, AUDIT_DATA, AUDIT_BEFORE, AUDIT_ERROR, CRDTE, ICONST, INDEX, ISINDEX, ISSUBSET, LRECL, LRID, MAXGEN, MAXRC, MODTE, NDEL, NEXTGEN, NLOBS, NLOBSF, NOBS, NVARS, PW, RADIX, READPW, REUSE, TAPE, WHSTMT, WRITEPW
 smile_ods_document_flat_label |Flat navigation and optionally re-label navigation for ODS DOCUMENT. The navigation bookmark level is reduced to one level only. Optionally a label can be applied to all content items or the navigation label can be removed completely.
 smile_pdf_merge |Merge multiple PDF files and create one bookmark entry per PDF file with PROC GROOVY and open-source Tool PDFBox
+smile_pdf_read_bookmarks |Read PDF Bookmarks into a SAS dataset with the variables level, title and page
 smile_url_check |Check existence of URL and store result in return code, information can optionally be printed to the log
 smile_url_download |Downloads a file from an URL and store it locally on OUTFILE. Additionally return code can be stored and information can optionally be printed to the log.
 
@@ -131,6 +132,32 @@ OUTFILE |Output PDF file (not in quotes)
 PDFBOX_JAR_PATH |Path and jar file name for PDFBOX open source tool, e.g. &path/pdfbox-app-2.0.22.jar
 SOURCEFILE |Optional sas program file where PROC GROOVY code is stored, default is TEMP (only temporary)
 RUN_GROOVY |NO/YES indicator whether to run the final GROOVY code (default YES)
+
+<br/>
+
+
+## smile_pdf_read_bookmarks
+
+Key | Description
+---|---
+Name |smile_pdf_read_bookmarks
+Purpose |Read PDF Bookmarks into a SAS dataset with the variables level, title and page
+Comment |Make sure to download PDFBOX, e.g. from here https://pdfbox.apache.org/download.html - the full "app" version
+Issues |"unable to resolve class" messages mean the PDFBOX is not provided correctly. "ERROR: PROCEDURE GROOVY cannot be used when SAS is in the lockdown state." means that your SAS environment does not support PROC GROOVY, for this the macro cannot run the groovy code.
+SAS Version |SAS 9.4
+Author |Katja Glass
+Date |2021-02-13
+Example Program |../programs/test_smile_pdf_read_bookmarks.sas
+Reference |PDFBox contains a lot of useful functionalities (https://pdfbox.apache.org)
+********************************************
+
+The following parameters are used:
+
+Parameter | Description
+---|---
+PDFFILE |name of PDF file with bookmarks
+OUTDAT |output dataset
+PDFBOX_JAR |path and jar file name for PDFBOX open source tool, e.g. &path/pdfbox-app-2.0.22.jar
 
 <br/>
 
